@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#050505" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>KRYVION — AI Homework Studio</title>
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="/static/icon.svg" />
+    <link rel="apple-touch-icon" href="/static/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/css/minton.css" />
+</head>
+<body class="bg-grid-pattern">
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Kryvion Kinetic Preloader -->
+    <div id="preloader" role="status" aria-label="Загрузка KRYVION AI Studio">
+        <svg class="loader-orbit loader-orbit-lg loader-orbit-cw" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+            <circle cx="200" cy="200" r="190" stroke="currentColor" stroke-width="1" stroke-dasharray="3 9"></circle>
+            <circle cx="200" cy="10" r="2.5" fill="#52525B"></circle>
+            <circle cx="200" cy="390" r="2.5" fill="#52525B"></circle>
+        </svg>
+        <svg class="loader-orbit loader-orbit-sm loader-orbit-ccw" viewBox="0 0 300 300" fill="none" aria-hidden="true">
+            <circle cx="150" cy="150" r="142" stroke="currentColor" stroke-width="1"></circle>
+            <path d="M150 4 V16 M150 284 V296 M4 150 H16 M284 150 H296" stroke="#3F3F46" stroke-width="1"></path>
+        </svg>
+
+        <div class="loader-telemetry loader-telemetry-left">SYS // KRYVION</div>
+        <div class="loader-telemetry loader-telemetry-right">
+            <span class="status-dot-live"></span>
+            <span>INIT</span>
+        </div>
+
+        <div class="loader-center">
+            <div class="loader-badges-row">
+                <div id="loader-badge-1" class="loader-badge">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="16 18 22 12 16 6"></polyline>
+                        <polyline points="8 6 2 12 8 18"></polyline>
+                        <line x1="14" y1="4" x2="10" y2="20"></line>
+                    </svg>
+                </div>
+                <div id="loader-conn-1" class="loader-connector"></div>
+                <div id="loader-badge-2" class="loader-badge">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                        <path d="M2 17l10 5 10-5"></path>
+                        <path d="M2 12l10 5 10-5"></path>
+                    </svg>
+                </div>
+                <div id="loader-conn-2" class="loader-connector"></div>
+                <div id="loader-badge-3" class="loader-badge">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <polyline points="9 15 11 17 15 13"></polyline>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="loader-wordmark-wrap">
+                <div id="loader-letters" class="loader-letters" aria-label="KRYVION">
+                    <span class="loader-letter">K</span>
+                    <span class="loader-letter">R</span>
+                    <span class="loader-letter">Y</span>
+                    <span class="loader-letter">V</span>
+                    <span class="loader-letter">I</span>
+                    <span class="loader-letter">O</span>
+                    <span class="loader-letter">N</span>
+                </div>
+                <div id="loader-sub" class="loader-sub">AI HOMEWORK STUDIO</div>
+            </div>
+
+            <div class="loader-progress-wrap">
+                <div class="loader-progress-meta">
+                    <span id="loader-stage-label">BOOT</span>
+                    <span id="loader-percent">00%</span>
+                </div>
+                <div class="loader-progress-track">
+                    <div id="loader-progress-bar" class="loader-progress-fill"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-grid-vignette" aria-hidden="true"></div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Auth View -->
+    <div id="auth-view" class="auth-wrapper hidden">
+        <div class="auth-card bento-card hero-stagger">
+            <div class="auth-brand">
+                <div class="brand-badge">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                        <path d="M2 17l10 5 10-5" />
+                        <path d="M2 12l10 5 10-5" />
+                    </svg>
+                </div>
+                <div>
+                    <h1>KRYVION</h1>
+                    <p>AI Homework Studio</p>
+                </div>
+            </div>
+            <p class="auth-subtitle">Войдите по логину и паролю Top Academy Journal для загрузки, AI-решения и автоматической генерации ГОСТ-отчётов.</p>
+            <form id="login-form" class="auth-form">
+                <div class="form-group">
+                    <label for="login-username">Логин Journal</label>
+                    <input id="login-username" type="text" placeholder="Введите логин" autocomplete="username" required />
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Пароль</label>
+                    <input id="login-password" type="password" placeholder="Введите пароль" autocomplete="current-password" required />
+                </div>
+                <div id="login-error" class="alert alert-danger hidden"></div>
+                <button id="login-btn" type="submit" class="btn btn-primary btn-block">Войти в Journal</button>
+            </form>
+            <div class="auth-divider"><span>или</span></div>
+            <button id="demo-login-btn" type="button" class="btn btn-outline btn-block">Открыть в демо-режиме</button>
+        </div>
+    </div>
+
+    <!-- Main Minton Shell -->
+    <div id="app-shell" class="layout-wrapper hidden">
+        <!-- Left Sidebar -->
+        <aside id="sidebar" class="left-side-menu">
+            <div class="logo-box">
+                <div class="brand-badge small">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                        <path d="M2 17l10 5 10-5" />
+                        <path d="M2 12l10 5 10-5" />
+                    </svg>
+                </div>
+                <span class="logo-text">KRYVION <span>AI</span></span>
+            </div>
+
+            <div class="sidebar-user">
+                <div class="avatar-circle" id="sidebar-avatar">S</div>
+                <div class="sidebar-user-meta">
+                    <div class="sidebar-user-name" id="sidebar-fullname">Студент</div>
+                    <div class="sidebar-user-role" id="sidebar-group">Journal Top Academy</div>
+                </div>
+            </div>
+
+            <div class="menu-title">Навигация</div>
+            <ul class="side-nav">
+                <li>
+                    <button class="side-link active" data-tab="dashboard">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                        <span>Дашборд</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="side-link" data-tab="homeworks">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        <span>Домашние задания</span>
+                        <span class="nav-pill" id="nav-active-count">0</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="side-link" data-tab="history">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        <span>Журнал действий</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="side-link" data-tab="settings">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                        <span>Настройки AI</span>
+                    </button>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <button id="theme-toggle-btn" class="btn btn-soft btn-block">Сменить тему</button>
+                <button id="logout-btn" class="btn btn-danger-soft btn-block">Выйти</button>
+            </div>
+        </aside>
+
+        <!-- Content Area -->
+        <div class="content-page">
+            <!-- Topbar -->
+            <header class="navbar-custom">
+                <div class="topbar-left">
+                    <button id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Меню">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                    </button>
+                    <div class="topbar-search">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input id="global-search" type="text" placeholder="Поиск задания по предмету или теме..." />
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <span id="mode-badge" class="badge badge-primary">Journal API</span>
+                    <span id="ai-model-badge" class="badge badge-soft">qwen2.5:7b</span>
+                    <button id="refresh-hw-btn" class="btn btn-primary btn-sm">Обновить ДЗ</button>
+                </div>
+            </header>
+
+            <main class="container-fluid">
+                <!-- Tab: Dashboard -->
+                <section id="tab-dashboard" class="tab-panel">
+                    <div class="page-title-box">
+                        <div>
+                            <h2>Обзор успеваемости</h2>
+                            <p class="text-muted">Статистика домашних заданий, активные дедлайны и быстрый запуск AI-решений</p>
+                        </div>
+                    </div>
+
+                    <div class="kpi-grid">
+                        <div class="card kpi-card team-card hero-stagger">
+                            <div class="kpi-top">
+                                <div>
+                                    <span class="kpi-label">Текущее</span>
+                                    <h3 id="kpi-pending">0</h3>
+                                </div>
+                                <div class="kpi-icon bg-primary-soft text-primary">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                </div>
+                            </div>
+                            <div class="progress"><div id="bar-pending" class="progress-bar bg-primary" style="width: 0%"></div></div>
+                        </div>
+
+                        <div class="card kpi-card team-card hero-stagger">
+                            <div class="kpi-top">
+                                <div>
+                                    <span class="kpi-label">На проверке</span>
+                                    <h3 id="kpi-review">0</h3>
+                                </div>
+                                <div class="kpi-icon bg-info-soft text-info">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                </div>
+                            </div>
+                            <div class="progress"><div id="bar-review" class="progress-bar bg-info" style="width: 0%"></div></div>
+                        </div>
+
+                        <div class="card kpi-card team-card hero-stagger">
+                            <div class="kpi-top">
+                                <div>
+                                    <span class="kpi-label">Просрочено</span>
+                                    <h3 id="kpi-overdue">0</h3>
+                                </div>
+                                <div class="kpi-icon bg-danger-soft text-danger">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                                </div>
+                            </div>
+                            <div class="progress"><div id="bar-overdue" class="progress-bar bg-danger" style="width: 0%"></div></div>
+                        </div>
+
+                        <div class="card kpi-card team-card hero-stagger">
+                            <div class="kpi-top">
+                                <div>
+                                    <span class="kpi-label">Проверено</span>
+                                    <h3 id="kpi-done">0</h3>
+                                </div>
+                                <div class="kpi-icon bg-success-soft text-success">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                </div>
+                            </div>
+                            <div class="progress"><div id="bar-done" class="progress-bar bg-success" style="width: 0%"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="card bento-card hero-stagger">
+                        <div class="card-header">
+                            <h4>Ближайшие задания</h4>
+                            <button class="btn btn-soft btn-sm" onclick="switchTab('homeworks')">Открыть все</button>
+                        </div>
+                        <div id="dashboard-recent-list" class="hw-list"></div>
+                    </div>
+                </section>
+
+                <!-- Tab: Homeworks -->
+                <section id="tab-homeworks" class="tab-panel hidden">
+                    <div class="page-title-box">
+                        <div>
+                            <h2>Домашние задания</h2>
+                            <p class="text-muted">Фильтрация, генерация решений через нейросеть и отправка в Journal</p>
+                        </div>
+                    </div>
+
+                    <div class="card filter-bar">
+                        <select id="filter-status" class="form-select">
+                            <option value="all">Все статусы</option>
+                            <option value="Текущее">Текущее</option>
+                            <option value="На проверке">На проверке</option>
+                            <option value="Просрочено">Просрочено</option>
+                            <option value="Проверено">Проверено</option>
+                        </select>
+                        <select id="filter-subject" class="form-select">
+                            <option value="all">Все предметы</option>
+                        </select>
+                        <select id="api-status-filter" class="form-select">
+                            <option value="">Загрузить: все 4 категории</option>
+                            <option value="3">Загрузить: Текущее</option>
+                            <option value="2">Загрузить: На проверке</option>
+                            <option value="0">Загрузить: Просрочено</option>
+                            <option value="1">Загрузить: Проверено</option>
+                        </select>
+                    </div>
+
+                    <div class="card">
+                        <div class="table-responsive">
+                            <table class="minton-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Предмет</th>
+                                        <th>Тема задания</th>
+                                        <th>Дедлайн</th>
+                                        <th>Статус</th>
+                                        <th>Оценка</th>
+                                        <th class="text-right">Действия</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="hw-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tab: History -->
+                <section id="tab-history" class="tab-panel hidden">
+                    <div class="page-title-box">
+                        <div>
+                            <h2>Журнал действий</h2>
+                            <p class="text-muted">История генераций AI, сохранений и отправок решений</p>
+                        </div>
+                        <button id="refresh-history-btn" class="btn btn-soft btn-sm">Обновить журнал</button>
+                    </div>
+                    <div class="card">
+                        <div id="history-list" class="timeline-list"></div>
+                    </div>
+                </section>
+
+                <!-- Tab: AI Settings -->
+                <section id="tab-settings" class="tab-panel hidden">
+                    <div class="page-title-box">
+                        <div>
+                            <h2>Настройки нейросети</h2>
+                            <p class="text-muted">Подключите локальную Ollama или внешний OpenAI-совместимый API</p>
+                        </div>
+                    </div>
+                    <div class="card settings-card">
+                        <div class="presets-row">
+                            <button type="button" class="btn btn-teal btn-sm" onclick="applyPreset('https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', 'gemini-2.5-flash-lite')">Gemini 2.5 Flash Lite (по умолчанию)</button>
+                            <button type="button" class="btn btn-soft btn-sm" onclick="applyPreset('https://api.groq.com/openai/v1/chat/completions', 'llama-3.3-70b-versatile')">Groq (llama-3.3-70b)</button>
+                            <button type="button" class="btn btn-soft btn-sm" onclick="applyPreset('https://openrouter.ai/api/v1/chat/completions', 'qwen/qwen3-coder:free')">OpenRouter (qwen3-coder:free)</button>
+                            <button type="button" class="btn btn-soft btn-sm" onclick="applyPreset('https://api.deepseek.com/v1/chat/completions', 'deepseek-chat')">DeepSeek (deepseek-chat)</button>
+                            <button type="button" class="btn btn-soft btn-sm" onclick="applyPreset('http://localhost:11434/v1/chat/completions', 'qwen2.5-coder:7b')">Ollama (qwen2.5-coder:7b)</button>
+                            <button type="button" class="btn btn-soft btn-sm" onclick="applyPreset('https://text.pollinations.ai/openai', 'openai')">Pollinations (без ключа)</button>
+                        </div>
+                        <form id="ai-settings-form" class="settings-form">
+                            <div class="form-group">
+                                <label for="ai-base-url">API Endpoint</label>
+                                <input id="ai-base-url" type="text" placeholder="http://localhost:11434/v1/chat/completions" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="ai-model">Модель</label>
+                                <input id="ai-model" type="text" placeholder="qwen2.5:7b" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="ai-api-key">API Key (оставьте пустым, чтобы не менять или для Ollama)</label>
+                                <input id="ai-api-key" type="password" placeholder="sk-..." />
+                            </div>
+                            <div class="settings-actions">
+                                <button type="submit" class="btn btn-primary">Сохранить настройки</button>
+                                <span id="key-status-text" class="text-muted"></span>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- Mobile Bottom Navigation (APK / Phone) -->
+        <nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="Мобильная навигация">
+            <button class="mobile-nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                <span>Обзор</span>
+            </button>
+            <button class="mobile-nav-btn" data-tab="homeworks" onclick="switchTab('homeworks')">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span>Задания</span>
+                <span class="mobile-nav-badge" id="mobile-nav-count">0</span>
+            </button>
+            <button class="mobile-nav-btn" data-tab="history" onclick="switchTab('history')">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>Журнал</span>
+            </button>
+            <button class="mobile-nav-btn" data-tab="settings" onclick="switchTab('settings')">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <span>AI</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Homework Workbench Modal -->
+    <div id="hw-modal" class="modal-backdrop hidden">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <div>
+                    <span id="modal-subject" class="badge badge-primary">Предмет</span>
+                    <h3 id="modal-theme">Тема задания</h3>
+                </div>
+                <button id="close-modal-btn" class="icon-btn" aria-label="Закрыть">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="modal-meta-row">
+                    <span><strong>ID:</strong> <span id="modal-id"></span></span>
+                    <span><strong>Срок:</strong> <span id="modal-deadline"></span></span>
+                    <span id="modal-mark-wrap" class="hidden"><strong>Оценка:</strong> <span id="modal-mark"></span></span>
+                </div>
+
+                <div class="task-box">
+                    <div class="task-box-title">Условие и файл задания</div>
+                    <div id="modal-description" class="task-description"></div>
+                    <div id="modal-teacher-comment" class="teacher-note hidden"></div>
+                    <div class="attachment-bar" style="flex-wrap: wrap;">
+                        <button id="download-task-btn" type="button" class="btn btn-primary btn-sm">Скачать ДЗ и загрузить в AI</button>
+                        <span id="att-status-badge" class="badge badge-soft">Без вложения</span>
+                        <span id="att-filename" class="text-muted"></span>
+                    </div>
+                    <div id="modal-att-preview-wrap" class="hidden" style="margin-top: 10px;">
+                        <div class="task-box-title" style="margin-bottom: 4px;">Содержимое файла (передаётся в AI):</div>
+                        <pre id="modal-att-preview" class="code-preview"></pre>
+                    </div>
+                </div>
+
+                <div class="ai-controls-box">
+                    <div class="ai-controls-row">
+                        <select id="ai-solve-mode" class="form-select">
+                            <option value="standard">Режим: Стандартный</option>
+                            <option value="code_only">Режим: Только рабочий код</option>
+                            <option value="detailed">Режим: Подробно шаг за шагом</option>
+                            <option value="short">Режим: Краткий ответ</option>
+                        </select>
+                        <input id="ai-extra-instructions" type="text" placeholder="Доп. пожелания (напр. использовать Python 3.12 и pytest)" />
+                        <button id="ai-solve-btn" type="button" class="btn btn-teal">Решить с AI</button>
+                    </div>
+                    <div class="upload-custom-row" style="margin-top: 8px;">
+                        <div class="text-muted" style="font-size: 12.5px;">Документ и все фотографии внутри него автоматически извлекаются и передаются в AI при нажатии «Решить с AI».</div>
+                        <input id="ai-photo-files" type="file" accept="image/*,.docx,.pdf,.txt,.py,.md,.sql" multiple class="hidden" />
+                    </div>
+                </div>
+
+                <div class="editor-box">
+                    <div class="editor-toolbar">
+                        <label for="solution-editor">Решение (можно редактировать вручную)</label>
+                        <div class="filename-wrap">
+                            <span>Имя файла:</span>
+                            <input id="solution-filename" type="text" value="solution.py" />
+                        </div>
+                    </div>
+                    <textarea id="solution-editor" rows="12" placeholder="Здесь появится сгенерированное AI-решение или введите своё..."></textarea>
+                </div>
+
+                <div class="upload-custom-row" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                    <label class="file-label">
+                        <span>Прикрепить свой файл (.doc, .docx, .zip, .cpp, .py, .pdf и др.):</span>
+                        <input id="custom-upload-file" type="file" accept=".doc,.docx,.zip,.rar,.pdf,.txt,.cpp,.h,.py,.sql,.html,.js" />
+                    </label>
+                    <label class="file-label">
+                        <span>Фамилия в штампе .docx:</span>
+                        <input id="report-student-name" type="text" placeholder="Тычинин В.А." style="width: 210px; padding: 6px 10px;" />
+                    </label>
+                    <div id="zip-entry-wrap" class="hidden" style="margin-top: 8px; width: 100%;">
+                        <label class="file-label">
+                            <span>В выбранном ZIP-архиве отправить конкретный файл:</span>
+                            <select id="zip-entry-select" class="form-select" style="max-width: 340px;">
+                                <option value="">Весь архив целиком (.zip)</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <div class="footer-left">
+                    <button id="save-draft-btn" type="button" class="btn btn-soft">Сохранить черновик</button>
+                    <button id="delete-draft-btn" type="button" class="btn btn-danger-soft">Удалить черновик</button>
+                    <button id="download-sol-btn" type="button" class="btn btn-soft">Скачать .txt</button>
+                    <button id="generate-docx-btn" type="button" class="btn btn-teal">Отчёт .docx (с картинками)</button>
+                </div>
+                <div class="footer-right">
+                    <button id="submit-text-btn" type="button" class="btn btn-outline">Отправить текстом</button>
+                    <button id="submit-file-btn" type="button" class="btn btn-primary">Отправить файлом</button>
+                    <button id="submit-docx-btn" type="button" class="btn btn-teal">Отправить .docx в Journal</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
