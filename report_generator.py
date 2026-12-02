@@ -20,6 +20,9 @@ from pygments.lexers import CppLexer, JavascriptLexer, PythonLexer, SqlLexer, Te
 from pygments.token import Token
 
 
+_FONTS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
+
+
 @lru_cache(maxsize=8)
 def _load_font(size: int, mono: bool = False, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
     candidates = (
@@ -27,12 +30,27 @@ def _load_font(size: int, mono: bool = False, bold: bool = False) -> ImageFont.F
             r"C:\Windows\Fonts\consola.ttf",
             r"C:\Windows\Fonts\lucon.ttf",
             r"C:\Windows\Fonts\cour.ttf",
+            os.path.join(_FONTS_DIR, "DejaVuSansMono.ttf"),
+            "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf",
         ]
         if mono
         else (
-            [r"C:\Windows\Fonts\arialbd.ttf", r"C:\Windows\Fonts\segoeui.ttf"]
+            [
+                r"C:\Windows\Fonts\arialbd.ttf",
+                r"C:\Windows\Fonts\segoeui.ttf",
+                os.path.join(_FONTS_DIR, "DejaVuSans-Bold.ttf"),
+                "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+                "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+            ]
             if bold
-            else [r"C:\Windows\Fonts\arial.ttf", r"C:\Windows\Fonts\segoeui.ttf"]
+            else [
+                r"C:\Windows\Fonts\arial.ttf",
+                r"C:\Windows\Fonts\segoeui.ttf",
+                os.path.join(_FONTS_DIR, "DejaVuSans.ttf"),
+                "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+                "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+            ]
         )
     )
     for path in candidates:
